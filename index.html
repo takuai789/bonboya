@@ -42,6 +42,7 @@
   .nbtn svg { display: block; }
   .large { font-size: 32px; font-weight: 700; padding: 0 18px 10px; letter-spacing: .01em; }
   .scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px calc(var(--safe-bottom) + 100px); }
+  #homeScroll { padding-bottom: 96px; }
 
   /* そろそろ */
   .soon { background: var(--c); color: #fff; border-radius: 16px; padding: 14px 16px 10px; margin-bottom: 18px; }
@@ -78,7 +79,29 @@
   .empty { text-align: center; color: var(--secondary); font-size: 14px; line-height: 1.8; padding: 60px 20px; }
   .archive-link { display: block; text-align: center; color: var(--c); font-size: 14px; padding: 14px; margin-top: 8px; background: none; border: 0; width: 100%; cursor: pointer; }
   .fab { position: absolute; right: 20px; bottom: calc(var(--safe-bottom) + 22px); width: 58px; height: 58px; border-radius: 50%; background: var(--c); color: #fff; border: 0; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 18px rgba(47,74,143,.4); cursor: pointer; z-index: 5; }
-  body.typing .fab { display: none; }
+  body.typing .fab, body.typing .tabbar { display: none; }
+  .fab { bottom: calc(var(--safe-bottom) + 72px); }
+  .tabbar { display: flex; flex-shrink: 0; background: rgba(248,248,250,.94); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-top: .5px solid var(--sep); padding: 5px 0 calc(var(--safe-bottom) + 4px); }
+  .tabbar button { flex: 1; background: none; border: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 10.5px; font-weight: 500; color: rgba(60,60,67,.5); cursor: pointer; padding: 2px 0; }
+  .tabbar button.on { color: var(--c); font-weight: 600; }
+  .li .tx small { display: block; font-size: 12px; color: var(--secondary); text-decoration: none; margin-top: 1px; }
+  .foot { text-align: center; font-size: 13px; color: var(--secondary); padding: 16px; }
+  .memo .d b { color: var(--c); font-weight: 600; }
+  .mhead { font-size: 13px; color: var(--secondary); margin: 16px 4px 6px; font-weight: 600; }
+  .mhead:first-child { margin-top: 4px; }
+  .yrow { display: flex; gap: 10px; padding: 9px 13px; border-bottom: .5px solid var(--sep); align-items: flex-start; }
+  .yrow:last-child { border-bottom: 0; }
+  .yrow .m { width: 44px; font-size: 13px; color: var(--secondary); padding-top: 3px; flex-shrink: 0; }
+  .yrow.now { background: #F5F7FC; }
+  .yrow.now .m { color: var(--c); font-weight: 700; }
+  .yrow.past { opacity: .45; }
+  .ychips { display: flex; flex-wrap: wrap; gap: 5px; flex: 1; min-height: 24px; align-items: center; }
+  .ychip { font-size: 12.5px; padding: 3px 9px; border-radius: 7px; border: 0; font-weight: 600; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: inherit; }
+  .ychip.ken { background: var(--amber-soft); color: var(--amber); }
+  .ychip.kime { background: var(--c-soft); color: var(--c); }
+  .ychip.sea { opacity: .7; font-weight: 500; }
+  .ychips .dash { color: var(--tertiary); font-size: 12px; }
+  .legend { font-size: 12px; color: var(--secondary); padding: 0 4px 10px; line-height: 1.6; }
 
   /* 詳細 */
   .hero { padding: 2px 2px 0; }
@@ -160,9 +183,15 @@
       <span></span>
       <button class="nbtn" id="openSettings" aria-label="設定"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
     </div>
-    <div class="large">ボンボヤ</div>
+    <div class="large" id="homeTitle">ボンボヤ</div>
     <div class="scroll" id="homeScroll"></div>
     <button class="fab" id="addPlan" aria-label="予定を追加"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
+    <nav class="tabbar" id="tabbar">
+      <button data-tab="plan" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v3M6 14v3M11 5h9M11 12h9M11 19h9"/></svg><span>予定</span></button>
+      <button data-tab="prep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg><span>準備</span></button>
+      <button data-tab="memo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 16h5"/></svg><span>メモ</span></button>
+      <button data-tab="year"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>年表</span></button>
+    </nav>
   </div>
 
   <!-- 詳細 -->
@@ -236,7 +265,7 @@
   const putRec = (v) => new Promise((res, rej) => { const r = os('readwrite').put(v); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
 
   // ---------- バージョン（sw.js の CACHE とセットで上げる） ----------
-  const APP_VERSION = '1.1.0';
+  const APP_VERSION = '1.2.0';
 
   // ---------- 時期 ----------
   // when = { year: number|null, unit: 'month'|'season'|'year', value: 1-12 | 'spring'|'summer'|'autumn'|'winter' | null }
@@ -301,7 +330,8 @@
   const isActive = (p) => p.status === 'ken' || p.status === 'kime';
 
   // ---------- state ----------
-  const state = { plans: [], cur: null, stack: ['homeView'] };
+  const state = { plans: [], cur: null, stack: ['homeView'], tab: 'plan' };
+  const TAB_TITLES = { plan: 'ボンボヤ', prep: '準備', memo: '検討メモ', year: '年表' };
   const live = () => state.plans.filter((p) => !p.deleted);
   const curPlan = () => state.plans.find((p) => p.id === state.cur);
   async function loadAll() { state.plans = await getAll(); }
@@ -319,6 +349,90 @@
 
   // ---------- ホーム ----------
   function renderHome() {
+    const t = state.tab;
+    $('#homeTitle').textContent = TAB_TITLES[t];
+    $('#addPlan').style.display = t === 'plan' ? '' : 'none';
+    document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+    if (t === 'prep') renderPreps(); else if (t === 'memo') renderMemos(); else if (t === 'year') renderYears(); else renderPlans();
+    $('#homeScroll').querySelectorAll('[data-open]').forEach((n) => n.addEventListener('click', () => openDetail(n.dataset.open, TAB_TITLES[t])));
+  }
+  document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.addEventListener('click', () => {
+    if (state.tab === b.dataset.tab) { $('#homeScroll').scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    state.tab = b.dataset.tab; renderHome(); $('#homeScroll').scrollTop = 0;
+  }));
+  const softPhase = (w) => (w?.unit === 'year' && phase(w) !== 'past' ? 'later' : phase(w)); // 「その年のどこか」は年が終わるまで先の扱い
+
+  // ---------- 準備（全予定の必要なこと） ----------
+  function renderPreps() {
+    const el = $('#homeScroll');
+    const rows = [];
+    let doneN = 0;
+    for (const p of live().filter(isActive)) for (const t of (p.preps || [])) { if (t.done) doneN++; else rows.push({ p, t }); }
+    if (!rows.length) {
+      el.innerHTML = `<div class="empty">${doneN ? 'まだの準備はありません。' : '準備はまだありません。'}<br>予定の中の「そのために必要なこと」から<br>追加できます。</div>`; return;
+    }
+    const G = [['past', '時期を過ぎた'], ['soon', 'そろそろ（3か月以内）'], ['later', 'この先'], ['none', '時期なし']];
+    const grp = (t) => { const ph = softPhase(t.when); return ph === 'now' ? 'soon' : ph; };
+    let html = '';
+    for (const [k, label] of G) {
+      const list = rows.filter((r) => grp(r.t) === k).sort((a, b) => sortKey(a.t.when) - sortKey(b.t.when) || sortKey(a.p.when) - sortKey(b.p.when));
+      if (!list.length) continue;
+      html += `<div class="sec"><span>${label}</span></div><div class="group">` + list.map(({ p, t }) =>
+        `<div class="li"><button class="ck" data-pck="${p.id}|${t.id}"></button><span class="tx" data-open="${p.id}">${esc(t.text)}<small>${esc(p.title)}</small></span>${t.when && t.when.year != null ? `<span class="when${k === 'past' ? ' over' : ''}">${esc(shortWhen(t.when))}</span>` : ''}</div>`).join('') + `</div>`;
+    }
+    if (doneN) html += `<div class="foot">済んだ準備 ${doneN}件</div>`;
+    el.innerHTML = html;
+    el.querySelectorAll('[data-pck]').forEach((b) => b.addEventListener('click', async () => {
+      const [pid, tid] = b.dataset.pck.split('|');
+      const p = state.plans.find((x) => x.id === pid); const t = p && p.preps.find((x) => x.id === tid); if (!t) return;
+      b.classList.add('on'); t.done = true; await save(p);
+      setTimeout(() => { renderHome(); toast('済にしました'); }, 250);
+    }));
+  }
+
+  // ---------- 検討メモ（全予定） ----------
+  function renderMemos() {
+    const el = $('#homeScroll');
+    const items = [];
+    for (const p of live()) for (const m of (p.memos || [])) items.push({ p, m });
+    if (!items.length) { el.innerHTML = `<div class="empty">検討メモはまだありません。<br>予定の中の「検討メモ」から書けます。</div>`; return; }
+    items.sort((a, b) => b.m.at - a.m.at);
+    let html = '', head = '';
+    for (const { p, m } of items) {
+      const d = new Date(m.at); const h = `${d.getFullYear()}年${d.getMonth() + 1}月`;
+      if (h !== head) { head = h; html += `<div class="mhead">${h}</div>`; }
+      html += `<div class="memo" data-open="${p.id}"><div class="d">${d.getMonth() + 1}/${d.getDate()}　<b>${esc(p.title)}</b>${isActive(p) ? '' : `（${STATUS[p.status][0]}）`}</div><div class="x">${esc(m.text)}</div></div>`;
+    }
+    el.innerHTML = html;
+  }
+
+  // ---------- 年表（月ごとの埋まり具合） ----------
+  function renderYears() {
+    const el = $('#homeScroll');
+    const act = live().filter(isActive);
+    const y0 = new Date().getFullYear();
+    const maxY = Math.max(y0 + 1, ...act.filter((p) => p.when && p.when.year != null).map((p) => p.when.year));
+    const n = nowIdx();
+    const chip = (p) => `<button class="ychip ${p.status}${p.when.unit === 'season' ? ' sea' : ''}" data-open="${p.id}">${esc(p.title)}</button>`;
+    let html = `<div class="legend">薄い色は季節（3か月）で置いた予定です。</div>`;
+    for (let y = y0; y <= maxY; y++) {
+      html += `<div class="yr">${y}${y === y0 ? ' <small>今年</small>' : ''}</div><div class="group" style="margin-bottom:16px">`;
+      const whole = act.filter((p) => p.when && p.when.year === y && p.when.unit === 'year');
+      if (whole.length) html += `<div class="yrow"><span class="m">年内</span><div class="ychips">${whole.map(chip).join('')}</div></div>`;
+      for (let m = (y === y0 ? new Date().getMonth() + 1 : 1); m <= 12; m++) { // 今年は今月から
+        const idx = y * 12 + m - 1;
+        const list = act.filter((p) => { if (!p.when || p.when.year == null || p.when.unit === 'year') return false; const r = range(p.when); return r[0] <= idx && idx <= r[1]; })
+          .sort((a, b) => (a.when.unit === 'month' ? 0 : 1) - (b.when.unit === 'month' ? 0 : 1) || a.createdAt - b.createdAt);
+        html += `<div class="yrow${idx < n ? ' past' : idx === n ? ' now' : ''}"><span class="m">${m}月</span><div class="ychips">${list.length ? list.map(chip).join('') : '<span class="dash">—</span>'}</div></div>`;
+      }
+      html += `</div>`;
+    }
+    const someday = act.filter((p) => !p.when || p.when.year == null).length;
+    if (someday) html += `<div class="foot">「いつか」の予定 ${someday}件は、予定タブにあります</div>`;
+    el.innerHTML = html;
+  }
+
+  function renderPlans() {
     const el = $('#homeScroll');
     const act = live().filter(isActive);
     if (!act.length) {
@@ -367,7 +481,6 @@
     }
     html += archiveLinkHTML();
     el.innerHTML = html;
-    el.querySelectorAll('[data-open]').forEach((n) => n.addEventListener('click', () => openDetail(n.dataset.open, 'ボンボヤ')));
     bindArchiveLink();
   }
   function cardHTML(p) {
