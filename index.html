@@ -101,6 +101,24 @@
   .ychip.kime { background: var(--c-soft); color: var(--c); }
   .ychip.sea { opacity: .7; font-weight: 500; }
   .ychips .dash { color: var(--tertiary); font-size: 12px; }
+  .goal { background: var(--card); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  .goal .gh { padding: 13px 14px 10px; cursor: pointer; border-bottom: .5px solid var(--sep); }
+  .goal .gh .gt { font-size: 16px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+  .goal .gh .gt:before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 2.5px solid var(--c); flex-shrink: 0; }
+  .goal .gh .gn { font-size: 13px; color: var(--secondary); margin-top: 4px; line-height: 1.55; white-space: pre-wrap; }
+  .goal .gh .gc { font-size: 12px; color: var(--secondary); margin-top: 4px; }
+  .gp { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: .5px solid var(--sep); cursor: pointer; font-size: 15px; }
+  .gp:last-child { border-bottom: 0; }
+  .gp .w { font-size: 12px; color: var(--secondary); width: 74px; flex-shrink: 0; }
+  .gp .t { flex: 1; min-width: 0; line-height: 1.4; }
+  .gp.empty-row { color: var(--tertiary); font-size: 14px; cursor: default; }
+  .goal.nogoal .gh .gt:before { border-color: var(--tertiary); }
+  .goal-pick { display: flex; align-items: center; gap: 8px; width: 100%; background: var(--card); border: 0; border-radius: 12px; padding: 12px 13px; font-size: 15px; text-align: left; cursor: pointer; color: var(--ink); font-family: inherit; }
+  .goal-pick .gi { width: 10px; height: 10px; border-radius: 50%; border: 2.5px solid var(--c); flex-shrink: 0; }
+  .goal-pick.none { color: var(--tertiary); }
+  .goal-pick.none .gi { border-color: var(--tertiary); }
+  .goal-pick .ar { margin-left: auto; color: var(--tertiary); }
+  .card .meta .g { color: var(--c); font-weight: 500; }
   .legend { font-size: 12px; color: var(--secondary); padding: 0 4px 10px; line-height: 1.6; }
 
   /* 詳細 */
@@ -166,7 +184,7 @@
   .act.danger { color: var(--red); }
   .act.cancel { font-weight: 600; margin-top: 4px; }
   .del-link { display: block; width: 100%; text-align: center; color: var(--red); background: none; border: 0; font-size: 15px; padding: 14px 0 4px; cursor: pointer; }
-  .dlg-msg { text-align: center; font-size: 15px; line-height: 1.6; padding: 6px 8px 16px; }
+  .dlg-msg { white-space: pre-line; text-align: center; font-size: 15px; line-height: 1.6; padding: 6px 8px 16px; }
 
   #toast { position: fixed; left: 50%; top: calc(var(--app-top) + var(--safe-top) + 10px); transform: translate(-50%, -150%); background: rgba(30,30,30,.92); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 14px; z-index: 900; transition: transform .3s cubic-bezier(.32,.72,0,1); pointer-events: none; white-space: nowrap; }
   #toast.show { transform: translate(-50%, 0); }
@@ -188,6 +206,7 @@
     <button class="fab" id="addPlan" aria-label="予定を追加"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
     <nav class="tabbar" id="tabbar">
       <button data-tab="plan" class="on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="12" r="2"/><circle cx="6" cy="19" r="2"/><path d="M6 7v3M6 14v3M11 5h9M11 12h9M11 19h9"/></svg><span>予定</span></button>
+      <button data-tab="goal"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="0.8" fill="currentColor"/></svg><span>目的</span></button>
       <button data-tab="prep"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8.5 12.2l2.4 2.4 4.6-5"/></svg><span>準備</span></button>
       <button data-tab="memo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h10l4 4v12H5z"/><path d="M15 4v4h4M8.5 12h7M8.5 16h5"/></svg><span>メモ</span></button>
       <button data-tab="year"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>年表</span></button>
@@ -249,23 +268,27 @@
 
   // ---------- IndexedDB（内部識別子は変えない） ----------
   const DB_NAME = 'bonboya-db';
-  const DB_VERSION = 1;
+  const DB_VERSION = 2;
   const STORE = 'plans';
+  const GSTORE = 'goals'; // v1.3.0〜 目的
   let _db = null;
   function openDB() {
     return new Promise((resolve, reject) => {
       const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = () => { const db = req.result; if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE, { keyPath: 'id' }); };
+      req.onupgradeneeded = () => { const db = req.result; for (const n of [STORE, GSTORE]) if (!db.objectStoreNames.contains(n)) db.createObjectStore(n, { keyPath: 'id' }); };
       req.onsuccess = () => { _db = req.result; resolve(_db); };
       req.onerror = () => reject(req.error);
     });
   }
   const os = (mode = 'readonly') => _db.transaction(STORE, mode).objectStore(STORE);
   const getAll = () => new Promise((res, rej) => { const r = os().getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const gos = (mode = 'readonly') => _db.transaction(GSTORE, mode).objectStore(GSTORE);
+  const getAllGoals = () => new Promise((res, rej) => { const r = gos().getAll(); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const putGoal = (v) => new Promise((res, rej) => { const r = gos('readwrite').put(v); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
   const putRec = (v) => new Promise((res, rej) => { const r = os('readwrite').put(v); r.onsuccess = () => res(); r.onerror = () => rej(r.error); });
 
   // ---------- バージョン（sw.js の CACHE とセットで上げる） ----------
-  const APP_VERSION = '1.2.0';
+  const APP_VERSION = '1.3.0';
 
   // ---------- 時期 ----------
   // when = { year: number|null, unit: 'month'|'season'|'year', value: 1-12 | 'spring'|'summer'|'autumn'|'winter' | null }
@@ -330,11 +353,14 @@
   const isActive = (p) => p.status === 'ken' || p.status === 'kime';
 
   // ---------- state ----------
-  const state = { plans: [], cur: null, stack: ['homeView'], tab: 'plan' };
-  const TAB_TITLES = { plan: 'ボンボヤ', prep: '準備', memo: '検討メモ', year: '年表' };
+  const state = { plans: [], goals: [], cur: null, stack: ['homeView'], tab: 'plan' };
+  const TAB_TITLES = { plan: 'ボンボヤ', goal: '目的', prep: '準備', memo: '検討メモ', year: '年表' };
   const live = () => state.plans.filter((p) => !p.deleted);
+  const liveGoals = () => (state.goals || []).filter((g) => !g.deleted).sort((a, b) => a.createdAt - b.createdAt);
+  const goalOf = (p) => (p.goalId ? liveGoals().find((g) => g.id === p.goalId) : null);
   const curPlan = () => state.plans.find((p) => p.id === state.cur);
-  async function loadAll() { state.plans = await getAll(); }
+  async function loadAll() { state.plans = await getAll(); state.goals = await getAllGoals(); }
+  async function saveGoal(g) { g.updatedAt = Date.now(); await putGoal(g); }
   async function save(p) { p.updatedAt = Date.now(); await putRec(p); }
 
   // ---------- 画面遷移 ----------
@@ -351,9 +377,10 @@
   function renderHome() {
     const t = state.tab;
     $('#homeTitle').textContent = TAB_TITLES[t];
-    $('#addPlan').style.display = t === 'plan' ? '' : 'none';
+    $('#addPlan').style.display = t === 'plan' || t === 'goal' ? '' : 'none';
+    $('#addPlan').setAttribute('aria-label', t === 'goal' ? '目的を追加' : '予定を追加');
     document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
-    if (t === 'prep') renderPreps(); else if (t === 'memo') renderMemos(); else if (t === 'year') renderYears(); else renderPlans();
+    if (t === 'goal') renderGoals(); else if (t === 'prep') renderPreps(); else if (t === 'memo') renderMemos(); else if (t === 'year') renderYears(); else renderPlans();
     $('#homeScroll').querySelectorAll('[data-open]').forEach((n) => n.addEventListener('click', () => openDetail(n.dataset.open, TAB_TITLES[t])));
   }
   document.querySelectorAll('#tabbar [data-tab]').forEach((b) => b.addEventListener('click', () => {
@@ -361,6 +388,75 @@
     state.tab = b.dataset.tab; renderHome(); $('#homeScroll').scrollTop = 0;
   }));
   const softPhase = (w) => (w?.unit === 'year' && phase(w) !== 'past' ? 'later' : phase(w)); // 「その年のどこか」は年が終わるまで先の扱い
+
+  // ---------- 目的（予定を横断） ----------
+  function renderGoals() {
+    const el = $('#homeScroll');
+    const goals = liveGoals();
+    const act = live().filter(isActive);
+    if (!goals.length) {
+      el.innerHTML = `<div class="empty">目的はまだありません。<br>いくつかの予定に共通する<br>「なんのために」を、右下の ＋ から作れます。</div>`; return;
+    }
+    const rows = (list) => list.length ? list.sort((a, b) => sortKey(a.when) - sortKey(b.when)).map((p) =>
+      `<div class="gp" data-open="${p.id}"><span class="w">${esc(p.when && p.when.year != null ? shortWhenY(p.when) : 'いつか')}</span><span class="t">${esc(p.title)}</span><span class="badge ${STATUS[p.status][1]}">${STATUS[p.status][0]}</span></div>`).join('')
+      : `<div class="gp empty-row">この目的の予定はまだありません</div>`;
+    let html = '';
+    for (const g of goals) {
+      const mine = act.filter((p) => p.goalId === g.id);
+      const closed = live().filter((p) => !isActive(p) && p.goalId === g.id).length;
+      html += `<div class="goal"><div class="gh" data-goal="${g.id}"><div class="gt">${esc(g.title)}</div>${g.note ? `<div class="gn">${esc(g.note)}</div>` : ''}<div class="gc">予定 ${mine.length}件${closed ? `・済／見送り ${closed}件` : ''}</div></div>${rows(mine)}</div>`;
+    }
+    const none = act.filter((p) => !goalOf(p));
+    if (none.length) html += `<div class="goal nogoal"><div class="gh" style="cursor:default"><div class="gt" style="color:var(--secondary)">目的をまだ決めていない予定</div></div>${rows(none)}</div>`;
+    el.innerHTML = html;
+    el.querySelectorAll('[data-goal]').forEach((n) => n.addEventListener('click', () => goalSheet(state.goals.find((g) => g.id === n.dataset.goal))));
+  }
+  function shortWhenY(w) { // 年つき・短め
+    if (w.unit === 'month') return `${w.year}年${w.value}月`;
+    if (w.unit === 'season') return `${w.year}年${seasonOf(w.value)[1]}`;
+    return `${w.year}年`;
+  }
+  // 目的の作成・編集（onCreated: 新しく作った目的を受け取る）
+  function goalSheet(g, onCreated) {
+    const isNew = !g;
+    openSheet(`<div class="sh-nav"><button data-cancel>キャンセル</button><b>${isNew ? '新しい目的' : '目的を編集'}</b><button class="ok" data-ok ${isNew ? 'disabled' : ''}>${isNew ? '追加' : '保存'}</button></div>
+      <input class="inp" id="glTitle" placeholder="なんのために？（例：お金の管理をラクにする）" value="${esc(g ? g.title : '')}" ${INPUT_ATTRS} enterkeyhint="done" />
+      <textarea class="inp" id="glNote" style="min-height:80px" placeholder="ひとこと（なくてもOK）" ${INPUT_ATTRS}>${esc(g ? g.note || '' : '')}</textarea>
+      ${isNew ? '' : '<button class="del-link" data-del>この目的を削除</button>'}`, (sh) => {
+      const inp = sh.querySelector('#glTitle'); const note = sh.querySelector('#glNote'); const ok = sh.querySelector('[data-ok]');
+      inp.addEventListener('input', () => { ok.disabled = !inp.value.trim(); });
+      guardEnter(inp, () => inp.blur());
+      sh.querySelector('[data-cancel]').addEventListener('click', closeSheet);
+      ok.addEventListener('click', async () => {
+        const t = inp.value.trim(); if (!t) return;
+        let target = g;
+        if (isNew) { const now = Date.now(); target = { id: uid(), title: t, note: note.value.trim(), createdAt: now, updatedAt: now }; state.goals.push(target); }
+        else { g.title = t; g.note = note.value.trim(); }
+        await saveGoal(target); closeSheet();
+        if (isNew && onCreated) await onCreated(target);
+        render();
+      });
+      const d = sh.querySelector('[data-del]');
+      if (d) d.addEventListener('click', () => {
+        const n = live().filter((p) => p.goalId === g.id).length;
+        closeSheet();
+        setTimeout(() => confirmDlg(`「${g.title}」を削除しますか？` + (n ? `\n予定 ${n}件は「目的なし」になります（予定は消えません）。` : ''), '削除', async () => {
+          g.deleted = true; g.note = ''; await saveGoal(g);
+          for (const p of live().filter((x) => x.goalId === g.id)) { p.goalId = null; await save(p); }
+          render(); toast('削除しました');
+        }), 260);
+      });
+    });
+  }
+  // 予定に目的をひもづける
+  function goalPickSheet(p) {
+    const goals = liveGoals();
+    actionSheet([
+      ...goals.map((g) => ({ label: g.title, on: p.goalId === g.id, fn: async () => { p.goalId = g.id; await save(p); render(); } })),
+      { label: '目的なし', on: !goalOf(p), fn: async () => { p.goalId = null; await save(p); render(); } },
+      { label: '＋ 新しい目的をつくる', fn: () => goalSheet(null, async (g) => { p.goalId = g.id; await save(p); }) },
+    ]);
+  }
 
   // ---------- 準備（全予定の必要なこと） ----------
   function renderPreps() {
@@ -488,6 +584,8 @@
     const done = preps.filter((t) => t.done).length;
     const st = STATUS[p.status];
     const meta = [];
+    const g = goalOf(p);
+    if (g) meta.push(`<span class="g">◎ ${esc(g.title)}</span>`);
     if (preps.length) meta.push(`準備 ${done}/${preps.length}`);
     if ((p.memos || []).length) meta.push(`メモ ${p.memos.length}`);
     return `<div class="card" data-open="${p.id}"><div class="ti"><span class="t">${esc(p.title)}</span><span class="badge ${st[1]}">${st[0]}</span></div>` +
@@ -532,8 +630,10 @@
           ${rel ? `<span class="chip plain">${rel}</span>` : ''}
         </div>
       </div>
+      <div class="sec"><span>目的</span></div>
+      ${(() => { const g = goalOf(p); return `<button class="goal-pick${g ? '' : ' none'}" id="dGoal"><span class="gi"></span><span>${g ? esc(g.title) : '目的を選ぶ'}</span><span class="ar">›</span></button>`; })()}
       <div class="sec"><span>なぜ・ねらい</span></div>
-      <textarea class="why" id="dWhy" rows="2" placeholder="なんのためにやる？（ひとことでOK）" ${INPUT_ATTRS}>${esc(p.why || '')}</textarea>
+      <textarea class="why" id="dWhy" rows="2" placeholder="この予定ならではの理由（ひとことでOK）" ${INPUT_ATTRS}>${esc(p.why || '')}</textarea>
       <div class="sec"><span>そのために必要なこと</span><button id="addPrep">＋ 追加</button></div>
       <div class="group">${preps.length ? preps.map((t) => {
         const ph = t.done ? '' : phase(t.when);
@@ -546,6 +646,7 @@
     $('#dTitle').addEventListener('click', () => editTitleSheet(p));
     $('#dWhen').addEventListener('click', () => whenSheet({ title: 'いつごろ？', when: p.when, emptyLabel: 'いつか', onDone: async (w) => { p.when = w; await save(p); render(); } }));
     $('#dStatus').addEventListener('click', () => statusSheet(p));
+    $('#dGoal').addEventListener('click', () => goalPickSheet(p));
     const why = $('#dWhy');
     let whyTimer = null;
     why.addEventListener('input', () => { autoGrow(why); clearTimeout(whyTimer); whyTimer = setTimeout(async () => { p.why = why.value; await save(p); }, 400); });
@@ -661,7 +762,7 @@
       });
     });
   }
-  $('#addPlan').addEventListener('click', addPlanSheet);
+  $('#addPlan').addEventListener('click', () => (state.tab === 'goal' ? goalSheet(null) : addPlanSheet()));
 
   function editTitleSheet(p) {
     openSheet(`<div class="sh-nav"><button data-cancel>キャンセル</button><b>タイトル</b><button class="ok" data-ok>保存</button></div>
@@ -784,7 +885,7 @@
     return 'ok';
   }
   $('#exportBtn').addEventListener('click', async () => {
-    const data = { schema: SCHEMA, app: 'ボンボヤ', version: APP_VERSION, exportedAt: new Date().toISOString(), plans: state.plans };
+    const data = { schema: SCHEMA, app: 'ボンボヤ', version: APP_VERSION, exportedAt: new Date().toISOString(), plans: state.plans, goals: state.goals };
     const r = await bkSave('ボンボヤ', JSON.stringify(data, null, 2));
     if (r === 'ok') { localStorage.setItem(LS_BACKUP, String(Date.now())); renderSettings(); toast('書き出しました'); }
   });
@@ -800,6 +901,12 @@
         if (!p || typeof p.id !== 'string' || typeof p.title !== 'string') continue;
         const local = byId.get(p.id);
         if (!local || (p.updatedAt || 0) > (local.updatedAt || 0)) { await putRec(p); n++; }
+      }
+      const gById = new Map(state.goals.map((g) => [g.id, g]));
+      for (const g of (Array.isArray(data.goals) ? data.goals : [])) {
+        if (!g || typeof g.id !== 'string' || typeof g.title !== 'string') continue;
+        const local = gById.get(g.id);
+        if (!local || (g.updatedAt || 0) > (local.updatedAt || 0)) { await putGoal(g); n++; }
       }
       await loadAll(); render(); toast(n ? `${n}件を取り込みました` : '新しいデータはありませんでした');
     } catch (err) { toast('読み込めませんでした'); }
